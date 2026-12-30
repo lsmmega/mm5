@@ -66,7 +66,8 @@
 	zsfx_queue_index       = $DA
 	zsfx_queue_index_undo  = $DB
 	zsfx_queue             = $DC
-	zrandom                = $E4
+	zrandom_1              = $E4
+	zrandom_2              = $E5
 	zreturn_pointer        = $E8
 	zchr_bank_data         = $EA
 	zrender_flag           = $F0
