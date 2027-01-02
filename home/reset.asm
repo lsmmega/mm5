@@ -1,9 +1,7 @@
-RESET:
-	.ORG $FE00
-
+reset:
 	SEI
 	CLD
-	LDA #$08
+	LDA #sprite_table_right
 	STA PPU_CTRL
 	LDA #$40
 	STA APU_FRAME_COUNTER
@@ -14,121 +12,80 @@ RESET:
 	DEX
 	TXS
 	LDX #$04
-label_1
+
+@loop_1:
 	LDA PPU_STATUS
-	BPL label_1
-label_2
+	BPL @loop_1
+
+@loop_2:
 	LDA PPU_STATUS
-	BMI label_2
+	BMI @loop_2
 	DEX
-	BNE label_1
+	BNE @loop_1
 	LDA PPU_STATUS
 	LDA #$10
 	TAY
-label_3
+
+@loop_3:
 	STA PPU_ADDRESS
 	STA PPU_ADDRESS
-	EOR #$10
+	EOR #%00010000
 	DEY
-	BNE label_3
+	BNE @loop_3
 	TYA
-label_4
-	STA $0000,Y
-	STA $0100,Y
-	STA $0200,Y
-	STA $0300,Y
-	STA $0400,Y
-	STA $0500,Y
-	STA $0600,Y
-	STA $0700,Y
+
+@loop_4:
+	STA $00, Y
+	STA $100, Y
+	STA $200, Y
+	STA $300, Y
+	STA $400, Y
+	STA $500, Y
+	STA $600, Y
+	STA $700, Y
 	DEY
-	BNE label_4
+	BNE @loop_4
 	LDX #$07
 	LDA #$88
-label_5
-	STA $DC,X
+
+@loop_5:
+	STA z:zsfx_queue, X
 	DEX
-	BPL label_5
-	LDA #$18
-	STA $FE
-	LDA #$01
-	JSR $FFB7
+	BPL @loop_5
+	LDA #background_enable | sprite_enable
+	STA z:zppu_mask
+	LDA #nametable_top_right
+	JSR _nametable_arrangement
 	LDX #$05
 	LDA #$00
-label_6
-	STX $8000
-	STA $8001
+
+@loop_6:
+	STX bank_select
+	STA bank_data
 	DEX
-	BPL label_6
-	JSR $C38F
+	BPL @loop_6
+	JSR _init_sprites
 	LDA #$20
 	LDX #$00
 	LDY #$00
-	JSR $C343
+	JSR _init_ppu
 	LDA #$28
 	LDX #$00
 	LDY #$00
-	JSR $C343
-	LDA #$DD
-	STA $94
-	LDA #$E8
-	STA $93
+	JSR _init_ppu
+	LDA #>_boot
+	STA z:zthread_jump_pointer + 1
+	LDA #<_boot
+	STA z:zthread_jump_pointer
 	LDA #$02
-	JSR $FEF3
+	JSR _thread_jumpset
 	LDA #$88
-	STA $E4
-	STA $9B
-	STA $FF
+	STA z:zrandom_1
+	STA z:zscanline_undo
+	STA z:zppu_ctrl
 	STA PPU_CTRL
 	LDA #$02
-	STA $BF
+	STA z:z1up
 	LDA #$9C
-	STA $B0
-	STA $BA
-	LDX #$FF
-	TXS
-label_9
-	LDX #$00
-	STX $90
-	LDY #$04
-label_8
-	LDA $80,X
-	CMP #$04
-	BCS label_7
-	INX
-	INX
-	INX
-	INX
-	DEY
-	BNE label_8
-	JMP label_9
-label_7
-	LDA $90
-	BNE label_9
-	DEY
-	TYA
-	EOR #$03
-	STA $91
-	LDY $80,X
-	LDA #$02
-	STA $80,X
-	CPY #$08
-	BNE label_10
-	LDA $82,X
-	STA $93
-	LDA $83,X
-	STA $94
-	JMP ($0093)
-label_10
-	LDA $82,X
-	TAX
-	TXS
-	LDA $91
-	BNE label_11
-	JSR $C2E5
-label_11
-	PLA
-	TAY
-	PLA
-	TAX
-	RTS
+	STA z:zmegaman_hp
+	STA z:zmegaman_hp + $0A ;rush coil

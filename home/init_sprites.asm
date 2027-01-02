@@ -1,4 +1,4 @@
-init_sprites:
+_init_sprites:
 	LDX #$00
 	LDA #$F8
 

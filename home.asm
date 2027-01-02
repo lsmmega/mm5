@@ -10,11 +10,14 @@
 .INCBIN  "home/home_1_0.bin"
 .INCLUDE "home/random.asm"
 .INCBIN  "home/home_1_1.bin"
+
+_boot:
+.INCBIN  "home/home_1_2.bin"
 .INCLUDE "home/audio_queue.asm"
 .INCBIN  "home/home_2.bin"
+.INCLUDE "home/reset.asm"
 .INCLUDE "home/thread.asm"
 .INCLUDE "home/bankswitch.asm"
 .INCLUDE "home/nametable_arrangement.asm"
 .INCBIN  "home/home_3.bin"
-;.INCLUDE "home/reset.asm"
-;.INCLUDE "home/vectors.asm"
+.INCLUDE "home/vectors.asm"
