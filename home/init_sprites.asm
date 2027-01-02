@@ -3,7 +3,7 @@ _init_sprites:
 	LDA #$F8
 
 @loop:
-	STA oam_hi_addr << 8, X
+	STA aoam_y, X
 	INX
 	INX
 	INX

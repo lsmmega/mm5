@@ -85,7 +85,13 @@
 	zppu_ctrl              = $FF
 
 	astack = $1FF
-	oam_hi_addr = 2
+
+;oam
+	oam_hi_addr     = 2
+	aoam_y          = oam_hi_addr << 8 + 0
+	aoam_tiles      = oam_hi_addr << 8 + 1
+	aoam_attributes = oam_hi_addr << 8 + 2
+	aoam_x          = oam_hi_addr << 8 + 3
 
 	acurrent_background_palette = $600
 	achannel_instrument         = $700
